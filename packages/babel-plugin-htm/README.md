@@ -159,6 +159,17 @@ html`<div id="foo">hello ${you}</div>`
 ] }
 ```
 
+### `noNullProps` _(experimental)_
+
+Setting `noNullProps` to `true` passes empty object literals rather than `null` literals when a tag has no props:
+
+```js
+// input:
+html`<div />`
+// output:
+h('div', {})
+```
+
 
 [htm]: https://github.com/developit/htm
 [Babel docs]: https://babeljs.io/docs/en/babel-plugin-transform-react-jsx#pragma

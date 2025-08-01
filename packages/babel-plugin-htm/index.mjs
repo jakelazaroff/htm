@@ -10,12 +10,14 @@ import { build, treeify } from '../../src/build.mjs';
  * @param {boolean} [options.useBuiltIns=false]  Use the native Object.assign instead of trying to polyfill it.
  * @param {boolean} [options.useNativeSpread=false]  Use the native { ...a, ...b } syntax for prop spreads.
  * @param {boolean} [options.variableArity=true] If `false`, always passes exactly 3 arguments to the pragma function.
+ * @param {boolean} [options.noNullProps=false] If `true`, passes an empty object instead of null when there are no props.
  */
 export default function htmBabelPlugin({ types: t }, options = {}) {
 	const pragmaString = options.pragma===false ? false : options.pragma || 'h';
 	const pragma = pragmaString===false ? false : dottedIdentifier(pragmaString);
 	const useBuiltIns = options.useBuiltIns;
 	const useNativeSpread = options.useNativeSpread;
+	const noNullProps = options.noNullProps;
 	const inlineVNodes = options.monomorphic || pragma===false;
 	const importDeclaration = pragmaImport(options.import || false);
 
@@ -123,7 +125,7 @@ export default function htmBabelPlugin({ types: t }, options = {}) {
 
 	function spreadNode(args, state) {
 		if (args.length === 0) {
-			return t.nullLiteral();
+			return noNullProps ? t.objectExpression([]) : t.nullLiteral();
 		}
 		if (args.length > 0 && t.isNode(args[0])) {
 			args.unshift({});

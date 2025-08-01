@@ -360,6 +360,21 @@ describe('htm/babel', () => {
 		});
 	});
 
+	describe('{noNullProps:true}', () => {
+		test('should use empty objects instead of null props', () => {
+			expect(
+				transform('html`<div  />`;', {
+					...options,
+					plugins: [
+						[htmBabelPlugin, {
+							noNullProps: true
+						}]
+					]
+				}).code
+			).toBe(`h("div",{});`);
+		});
+	});
+
 	describe('{import:Object}', () => {
 		test('should add import', () => {
 			expect(
